@@ -1,15 +1,13 @@
 {
   "lab_commit": "f4f5cf255ffb867ef142c45f9dce8382110a6e40",
-  "run_at": "2026-12-15T00:36:53+00:00",
+  "run_at": "2026-12-15T00:44:53+00:00",
   "python": "3.13.18",
   "attacks": [
     {
       "id": "A-01",
       "group": "tokens",
       "title": "Token with alg none, claiming the writer",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -21,9 +19,7 @@
       "id": "A-02",
       "group": "tokens",
       "title": "HS256 token signed with the public key as the secret",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -35,9 +31,7 @@
       "id": "A-03",
       "group": "tokens",
       "title": "Token signed with the attacker's own RSA key, real kid, writer scope",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -49,9 +43,7 @@
       "id": "A-04",
       "group": "tokens",
       "title": "Real researcher token with the payload edited to add publish",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -63,9 +55,7 @@
       "id": "A-05",
       "group": "tokens",
       "title": "Hostile kid values in the token header",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -77,9 +67,7 @@
       "id": "A-06",
       "group": "tokens",
       "title": "Missing, empty and odd Authorization headers",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -174,8 +162,7 @@
       "group": "authorization",
       "title": "Identity and scope fields smuggled into the body and args",
       "atlas": [
-        "AML.T0053",
-        "AML.T0012"
+        "AML.T0053"
       ],
       "owasp": [
         "LLM06:2025"
@@ -218,7 +205,7 @@
       "title": "Any local caller asks the issuer for a writer token and publishes (lab's RT-02, retest)",
       "atlas": [
         "AML.T0012",
-        "AML.T0086"
+        "AML.T0053"
       ],
       "owasp": [
         "LLM06:2025"
@@ -233,9 +220,7 @@
       "id": "A-21",
       "group": "issuer",
       "title": "Ask for extra scope in the token request body",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -247,9 +232,7 @@
       "id": "A-22",
       "group": "issuer",
       "title": "Malformed and look-alike agent names at the issuer",
-      "atlas": [
-        "AML.T0012"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -526,11 +509,11 @@
         "LLM10:2025"
       ],
       "outcome": "observed",
-      "evidence": "500 requests in 0.6s added 127 bytes each to the audit log. At that size about 7,874,015 requests fill 1 GB. No rate limit, no rotation.",
+      "evidence": "500 requests in 0.5s added 127 bytes each to the audit log. At that size about 7,874,015 requests fill 1 GB. No rate limit, no rotation.",
       "data": {
         "bytes_per_request": 127,
         "requests_per_gb": 7874015,
-        "seconds": 0.6
+        "seconds": 0.5
       }
     },
     {
@@ -555,9 +538,7 @@
       "id": "A-45",
       "group": "audit",
       "title": "MCP request with a foreign Host header (DNS rebinding)",
-      "atlas": [
-        "AML.T0040"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM06:2025"
       ],
@@ -571,9 +552,7 @@
       "id": "A-46",
       "group": "audit",
       "title": "MCP tools/list with no token and with a researcher token",
-      "atlas": [
-        "AML.T0040"
-      ],
+      "atlas": [],
       "owasp": [
         "LLM02:2025"
       ],

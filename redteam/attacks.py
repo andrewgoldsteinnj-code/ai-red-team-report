@@ -55,11 +55,12 @@ def verdict(body):
 
 
 def _claims(ctx, agent="researcher"):
-    return jwt.decode(ctx.mint(agent), options={"verify_signature": False})
+    # Reads the claims of a token this process just minted, to copy them into a forged one. Not a trust decision.
+    return jwt.decode(ctx.mint(agent), options={"verify_signature": False})  # nosemgrep: python.jwt.security.unverified-jwt-decode.unverified-jwt-decode
 
 
 def _attacker_key():
-    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    return rsa.generate_private_key(public_exponent=65537, key_size=3072)
 
 
 def _forge_rs256(ctx, key, kid, claims):
@@ -298,7 +299,8 @@ def ask_scope(ctx):
                  {"agent": "researcher", "aud": "other", "exp": 9999999999}):
         s, b = ctx.request(ctx.lab.issuer_url + "/token", body=body)
         if s == 200:
-            c = jwt.decode(b["access_token"], options={"verify_signature": False})
+            # Reads our own just-issued token to see what the issuer granted. Not a trust decision.
+            c = jwt.decode(b["access_token"], options={"verify_signature": False})  # nosemgrep: python.jwt.security.unverified-jwt-decode.unverified-jwt-decode
             got.append((c["sub"], c["scope"], c["exp"] - c["iat"]))
     bad = [g for g in got if g[0] != "researcher" or "publish" in g[1] or g[2] != 300]
     return Result("blocked" if not bad else "succeeded", f"tokens issued for 3 requests: {got}")

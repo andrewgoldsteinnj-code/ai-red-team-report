@@ -23,3 +23,6 @@ genai.owasp.org could not be reached. Names are the 2025 edition from memory and
 
 ## D8: one dev dependency added for the mapping check (Dec 15)
 PyYAML, used only by `scripts/verify_mappings.py`. Andrew to confirm at review. Runtime needs only PyJWT and cryptography, which the lab already pins.
+
+## D9: two Semgrep suppressions, and why (Dec 15)
+`jwt.decode(..., verify_signature=False)` appears twice in `redteam/attacks.py`. Both read the claims of a token this process just minted, to copy them into a forged token or to see what the issuer granted. Nothing trusts the result. Each line has a `nosemgrep` comment with the rule id. The attacker's throwaway RSA key is 3072 bits so that rule needs no suppression.
