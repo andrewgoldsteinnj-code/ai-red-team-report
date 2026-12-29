@@ -33,4 +33,4 @@ Set `LAB_PATH=agent-identity-lab` to run the two tests that start a lab. They ch
 ## Local checks
 `scripts/check.sh` runs the tests, a secret scan, a dependency scan and Semgrep, the same checks the other repos run in CI. See PROGRESS.md for the last result.
 
-Built with Claude Code, reviewed by Andrew Goldstein.
+Built with Claude Code.

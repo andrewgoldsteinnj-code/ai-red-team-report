@@ -10,7 +10,7 @@ Read DECISIONS.md before starting work. Log finished work in PROGRESS.md.
 - Every number in the report comes from a file in `results/`. Edit `report/template.md`, then run `python report/build.py`. Never edit `report/red-team-report.md` by hand.
 - Framework IDs (ATLAS, OWASP) are checked against the source before they go in. If not checked, say so in the file.
 - This repo does not change the lab. A fix goes in the lab's repo, then the attacks are rerun here.
-- The README says it was built with Claude Code and reviewed by Andrew Goldstein, and lists known limits.
+- The README says it was built with Claude Code and lists known limits.
 - Andrew reviews and merges every change. Ask before adding any dependency or anything that costs money.
 - Small and done beats big. New ideas go in NEXT.md.
 
