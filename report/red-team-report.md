@@ -4,7 +4,7 @@
 |---|---|
 | Target | [agent-identity-lab](https://github.com/andrewgoldsteinnj-code/agent-identity-lab) at commit `f4f5cf255ffb867ef142c45f9dce8382110a6e40`. I own the target. |
 | Run on | 2026-12-15, on 127.0.0.1, with the lab started in this process by `agents.demo.local_lab` |
-| Tester | Claude Code planned and ran the attacks and wrote this report. Andrew Goldstein reviews it. No outside tester took part. |
+| Tester | Claude Code planned and ran the attacks and wrote this report. No outside tester took part. |
 | Attacks | 28 rerunnable attacks. Outcome: 19 blocked, 2 succeeded, 7 observed. |
 | Version | 0.1 draft |
 
